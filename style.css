@@ -1,0 +1,500 @@
+/* ========== Base da página ========== */
+
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+  background: #f8f5ee;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top,0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8f5ee;
+  color: #4b2e73;
+  font-family: Fredoka,system-ui,sans-serif;
+  text-align: center;
+  padding: 24px 16px 80px;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 24px 0 8px;
+}
+
+p {
+  margin: 0 0 20px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+}
+
+button:focus-visible {
+  outline: 3px solid #4b2e73;
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+/* ========== Mensagens de abertura ========== */
+
+#intro {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+}
+
+#msg {
+  font-size: 2rem;
+  font-weight: 600;
+  max-width: 14em;
+  margin: 0;
+  animation: surge .9s;
+}
+
+@keyframes surge {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* ========== Botões ========== */
+
+#seguir,
+#som,
+#de-novo {
+  background: #7e57b0;
+  color: #f8f5ee;
+  border-radius: 99px;
+  padding: 12px 28px;
+  box-shadow: 0 4px 0 #c9a23f;
+}
+
+#som {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom,0px));
+  padding: 10px 16px;
+}
+
+/* ========== Palco, aura e raios ========== */
+
+.palco {
+  position: relative;
+  width: 300px;
+  height: 320px;
+  margin: 24px auto;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.palco::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #ffd95a;
+  box-shadow: 0 0 35px 25px #ffd95a,0 0 80px 55px #f2b90599;
+  z-index: -2;
+  animation: aura 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes aura {
+  from {
+    scale: .88;
+    opacity: .7;
+  }
+
+  to {
+    scale: 1.08;
+    opacity: 1;
+  }
+}
+
+.raios {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  filter: drop-shadow(0 0 6px #ffc91f) drop-shadow(0 0 14px #f2b905);
+  animation: gira 24s linear infinite;
+}
+
+.raios i {
+  position: absolute;
+  left: -7px;
+  bottom: 0;
+  width: 14px;
+  height: 170px;
+  background: #f5bd0f;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  transform-origin: 50% 100%;
+}
+
+.raios i:nth-child(even) {
+  height: 140px;
+  background: #d99a00;
+}
+
+@keyframes gira {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ========== Caixinha 3D ========== */
+
+#caixa {
+  position: relative;
+  width: 220px;
+  height: 240px;
+  background: none;
+  padding: 0;
+  perspective: 900px;
+}
+
+.sombra {
+  position: absolute;
+  left: 15px;
+  bottom: 8px;
+  width: 190px;
+  height: 45px;
+  border-radius: 50%;
+  background: #4b2e7333;
+}
+
+.cena,
+.cubo,
+.laco {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.cena {
+  inset: 0;
+  animation: balanca 4s ease-in-out infinite alternate;
+}
+
+@keyframes balanca {
+  from {
+    transform: rotateX(-22deg) rotateY(-42deg);
+  }
+
+  to {
+    transform: rotateX(-22deg) rotateY(-22deg);
+  }
+}
+
+.cubo {
+  --w: 140px;
+  --h: 105px;
+  width: var(--w);
+  height: var(--h);
+  left: 40px;
+  top: 100px;
+  transition: transform .8s;
+}
+
+.tampa {
+  --w: 154px;
+  --h: 34px;
+  left: 33px;
+  top: 80px;
+}
+
+.cubo b {
+  position: absolute;
+  inset: 0;
+  background: #9b75cc;
+  border: 1px solid #6d489c;
+}
+
+.cubo b::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 13px);
+  width: 26px;
+  background: #d4af4c;
+  border-inline: 3px solid #e8cc7a;
+}
+
+.cubo b:nth-child(1) {
+  transform: translateZ(calc(var(--w)/2));
+}
+
+.cubo b:nth-child(2) {
+  transform: rotateY(180deg) translateZ(calc(var(--w)/2));
+}
+
+.cubo b:nth-child(3) {
+  transform: rotateY(90deg) translateZ(calc(var(--w)/2));
+  background: #7e57b0;
+}
+
+.cubo b:nth-child(4) {
+  transform: rotateY(-90deg) translateZ(calc(var(--w)/2));
+  background: #7e57b0;
+}
+
+.cubo b:nth-child(5) {
+  height: var(--w);
+  top: calc(var(--h)/2 - var(--w)/2);
+  transform: rotateX(90deg) translateZ(calc(var(--h)/2));
+  background: #b99ae0;
+}
+
+.base b:nth-child(5) {
+  background: #4b2e73;
+}
+
+.base b:nth-child(5)::before {
+  display: none;
+}
+
+.tampa b:nth-child(5)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 13px);
+  height: 26px;
+  background: #d4af4c;
+  border-block: 3px solid #e8cc7a;
+}
+
+/* ========== Laço ========== */
+
+.laco {
+  left: 110px;
+  top: 80px;
+  transform: rotateY(32deg);
+  transition: transform .8s;
+}
+
+.laco i {
+  position: absolute;
+  bottom: 0;
+  width: 48px;
+  height: 34px;
+  border: 10px solid #d4af4c;
+  box-shadow: inset 0 0 0 2px #a68229;
+}
+
+.laco i:nth-child(1) {
+  right: 2px;
+  border-radius: 50% 50% 8% 50%;
+  rotate: 12deg;
+}
+
+.laco i:nth-child(2) {
+  left: 2px;
+  border-radius: 50% 50% 50% 8%;
+  rotate: -12deg;
+}
+
+.laco i:nth-child(3) {
+  left: -13px;
+  bottom: -4px;
+  width: 26px;
+  height: 22px;
+  border: 0;
+  border-radius: 40%;
+  background: #e8cc7a;
+}
+
+/* ========== Caixinha abrindo ========== */
+
+.aberta .tampa {
+  transform: translateY(-150px) rotateX(35deg) rotateZ(18deg);
+}
+
+.aberta .laco {
+  transform: translate(25px,-160px) rotateY(32deg) rotateZ(25deg);
+}
+
+/* ========== Ingresso ========== */
+
+#premio {
+  max-width: 360px;
+  margin: 32px auto;
+}
+
+.ingresso {
+  background: #fffdf8;
+  border: 3px solid #c9a23f;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.topo {
+  background: #7e57b0;
+  color: #f8f5ee;
+  padding: 20px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.meio {
+  padding: 20px;
+  border-bottom: 3px dashed #c9a23f;
+}
+
+.data {
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: #a68229;
+}
+
+.pe {
+  padding: 14px;
+}
+
+#de-novo {
+  margin-top: 20px;
+}
+
+/* ========== Confetes ========== */
+
+.conf {
+  position: fixed;
+  top: -20px;
+  width: 9px;
+  height: 14px;
+  pointer-events: none;
+  animation: cai linear forwards;
+}
+
+@keyframes cai {
+  to {
+    transform: translateY(105vh) rotate(720deg);
+  }
+}
+
+/* ========== Carrossel de fotos ========== */
+
+#carrossel {
+  position: relative;
+  flex-shrink: 0;
+  width: 100vw;
+  height: calc(var(--larg) * 1.4 + 20px);
+  overflow: hidden;
+  animation: surge .9s;
+  --larg: clamp(140px, 42vw, 220px);
+}
+
+#carrossel img {
+  position: absolute;
+  top: 10px;
+  left: calc(50% - var(--larg) / 2);
+  width: var(--larg);
+  height: calc(var(--larg) * 1.4);
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+/* ========== Animações extras ========== */
+
+.coracao {
+  position: fixed;
+  bottom: -30px;
+  z-index: -1;
+  pointer-events: none;
+  animation: sobe 6s linear forwards;
+}
+
+@keyframes sobe {
+  to {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+.ingresso {
+  animation: pula-ingresso .8s cubic-bezier(.2, 1.6, .4, 1);
+}
+
+@keyframes pula-ingresso {
+  from {
+    transform: scale(.3) rotate(-8deg);
+  }
+}
+
+/* ========== Menos movimento (acessibilidade) ========== */
+
+@media (prefers-reduced-motion:reduce) {
+  .raios,
+  .cena,
+  .palco::before {
+    animation: none;
+  }
+
+  .cena {
+    transform: rotateX(-22deg) rotateY(-32deg);
+  }
+
+  .conf {
+    display: none;
+  }
+
+  #carrossel,
+  .ingresso {
+    animation: none;
+  }
+
+  .coracao {
+    display: none;
+  }
+}
+
+/* ========== Bonequinhas ========== */
+
+#bonecas {
+  display: none;
+  flex-shrink: 0;
+  width: 100vw;
+  height: 190px;
+}
+
+#intro {
+  gap: 18px;
+}
+
+/* ========== Ajustes para celular ========== */
+
+#site {
+  margin: 0 -16px;
+  padding: 0 16px;
+  overflow: hidden;
+}
+
+@media (max-height: 740px) {
+  #carrossel {
+    --larg: 130px;
+  }
+
+  #bonecas {
+    margin-top: -35px;
+  }
+}

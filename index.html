@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Um presente pra Gaby</title>
+<meta name="claude:search" content="Site de presente de aniversário em tons de lilás. Mensagens aparecem uma a uma com música, depois a pessoa abre uma caixinha com raios dourados e descobre um ingresso para o Hopi Hari, com confetes.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="intro">
+  <p id="msg" aria-live="polite">Oi, Gaby!!!</p>
+  <div id="carrossel" hidden></div>
+  <svg id="bonecas" aria-label="Bonequinhas contando a nossa história" role="img"></svg>
+  <button id="seguir">Bora Começar?</button>
+</section>
+<button id="som" hidden>⏸ Música</button>
+<div id="site" hidden>
+<main>
+  <h1>Feliz 18 anos, Gaby! 💜</h1>
+  <section id="v1">
+    <p>Tem uma coisa aqui pra você. Toque na caixinha.</p>
+    <div class="palco"><div class="raios"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="caixa" aria-label="Abrir presente"><span class="sombra"></span><span class="cena"><span class="cubo base"><b></b><b></b><b></b><b></b><b></b></span><span class="cubo tampa"><b></b><b></b><b></b><b></b><b></b></span><span class="laco"><i></i><i></i><i></i></span></span></button></div>
+  </section>
+  <section id="premio" hidden aria-live="polite">
+    <p>Você ganhou um dia no parque!</p>
+    <div class="ingresso">
+      <div class="topo">Hopi Hari</div>
+      <div class="meio"><div>1 ingresso para você</div><div class="data">13/12</div><div>domingo</div></div>
+      <div class="pe">Com carinho, da sua melhor amiga ✨</div>
+    </div>
+    <button id="de-novo">Ver de novo</button>
+  </section>
+</main>
+</div>
+<audio id="musica" loop preload="auto" src="musica.mp3"></audio>
+<script src="bonecas.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
